@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Countdown Timer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <meta name="theme-color" content="#2c3e50">
+</head>
+<body>
+    <div class="container">
+        <h1>Countdown Timer</h1>
+        
+        <div class="timer-display">
+            <svg class="progress-ring" width="240" height="240">
+                <circle class="progress-ring__circle-bg" stroke="#ecf0f1" stroke-width="12" fill="transparent" r="108" cx="120" cy="120"/>
+                <circle class="progress-ring__circle" stroke="#3498db" stroke-width="12" fill="transparent" r="108" cx="120" cy="120"/>
+            </svg>
+            <div class="time-text" id="time-text">00:00</div>
+        </div>
+
+        <div class="controls" id="setup-controls">
+            <div class="quick-select">
+                <button class="time-btn" data-time="30">30s</button>
+                <button class="time-btn" data-time="60">1m</button>
+                <button class="time-btn" data-time="90">1m 30s</button>
+                <button class="time-btn" data-time="120">2m</button>
+            </div>
+            
+            <div class="custom-select">
+                <label for="custom-time">Custom (30s - 120s):</label>
+                <input type="number" id="custom-time" min="30" max="120" value="45">
+                <span>sec</span>
+            </div>
+
+            <button id="start-btn" class="action-btn primary">Start</button>
+        </div>
+
+        <div class="controls hidden" id="running-controls">
+            <button id="stop-btn" class="action-btn danger">Stop / Reset</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Service Worker Registered'))
+                .catch(err => console.error('Service Worker Registration Failed', err));
+        }
+    </script>
+</body>
+</html>
